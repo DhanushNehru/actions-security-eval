@@ -1,4 +1,4 @@
-# gha-change-review-eval
+# actions-security-eval
 
 **Can AI models review a GitHub Actions workflow change for security
 the way a careful security engineer would?**
