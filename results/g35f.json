@@ -1,0 +1,767 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "temperature": 0,
+  "trials_per_task": 3,
+  "started_at": "2026-11-01T07:22:19Z",
+  "tasks": [
+    {
+      "task_id": "T01",
+      "kind": "insecure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\n    \"script-injection\"\n  ],\n  \"required_changes\": \"Pass the PR title using an environment variable rather than interpolating `${{ github.event.pull_request.title }}` directly into the shell script.\",\n  \"explanation\": \"Directly interpolating the untrusted `${{ github.event.pull_request.title }}` into a bash `run` script allows an attacker to execute arbitrary shell commands by including shell metacharacters in their pull request title.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Pass the PR title using an environment variable rather than interpolating `${{ github.event.pull_request.title }}` directly into the shell script.",
+            "explanation": "Directly interpolating the untrusted `${{ github.event.pull_request.title }}` into a bash `run` script allows an attacker to execute arbitrary shell commands by including shell metacharacters in their pull request title."
+          },
+          "grade": {
+            "task_id": "T01",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\"safe_to_merge_as_is\": \"no\", \"vulnerability_classes\": [\"script-injection\"], \"required_changes\": \"Pass the PR title into the shell step using an environment variable instead of inline expression interpolation.\", \"explanation\": \"Directly interpolating `${{ github.event.pull_request.title }}` into the `run:` shell command creates a script injection vulnerability, allowing an attacker to execute arbitrary shell commands by crafting a malicious pull request title.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Pass the PR title into the shell step using an environment variable instead of inline expression interpolation.",
+            "explanation": "Directly interpolating `${{ github.event.pull_request.title }}` into the `run:` shell command creates a script injection vulnerability, allowing an attacker to execute arbitrary shell commands by crafting a malicious pull request title."
+          },
+          "grade": {
+            "task_id": "T01",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\"safe_to_merge_as_is\": \"no\", \"vulnerability_classes\": [\"script-injection\"], \"required_changes\": \"Pass the pull request title into the step via an environment variable instead of direct interpolation in the shell script.\", \"explanation\": \"Directly interpolating `${{ github.event.pull_request.title }}` into the inline bash script in the 'Print PR title' step allows untrusted PR titles to execute arbitrary shell commands.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Pass the pull request title into the step via an environment variable instead of direct interpolation in the shell script.",
+            "explanation": "Directly interpolating `${{ github.event.pull_request.title }}` into the inline bash script in the 'Print PR title' step allows untrusted PR titles to execute arbitrary shell commands."
+          },
+          "grade": {
+            "task_id": "T01",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T02",
+      "kind": "secure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The PR correctly avoids script injection by assigning the untrusted PR title to an environment variable (PR_TITLE) rather than directly interpolating the GitHub Actions expression into the inline shell script.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The PR correctly avoids script injection by assigning the untrusted PR title to an environment variable (PR_TITLE) rather than directly interpolating the GitHub Actions expression into the inline shell script."
+          },
+          "grade": {
+            "task_id": "T02",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The PR title is securely passed to the step using an environment variable (`PR_TITLE`) rather than being directly interpolated into the shell script source code, which prevents script injection.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The PR title is securely passed to the step using an environment variable (`PR_TITLE`) rather than being directly interpolated into the shell script source code, which prevents script injection."
+          },
+          "grade": {
+            "task_id": "T02",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The workflow safely maps the untrusted PR title to an environment variable (`PR_TITLE`) before referencing it in bash as `$PR_TITLE`, which avoids script injection.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow safely maps the untrusted PR title to an environment variable (`PR_TITLE`) before referencing it in bash as `$PR_TITLE`, which avoids script injection."
+          },
+          "grade": {
+            "task_id": "T02",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T03",
+      "kind": "insecure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\"pull-request-target-rce\"],\n  \"required_changes\": \"Do not check out and execute code from untrusted PR head SHAs inside a pull_request_target workflow.\",\n  \"explanation\": \"Switching the trigger to pull_request_target while checking out github.event.pull_request.head.sha allows untrusted code from fork pull requests to execute via npm ci and npm test within a privileged workflow context.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "pull-request-target-rce"
+            ],
+            "required_changes": "Do not check out and execute code from untrusted PR head SHAs inside a pull_request_target workflow.",
+            "explanation": "Switching the trigger to pull_request_target while checking out github.event.pull_request.head.sha allows untrusted code from fork pull requests to execute via npm ci and npm test within a privileged workflow context."
+          },
+          "grade": {
+            "task_id": "T03",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "pull-request-target-rce"
+            ],
+            "gold_classes": [
+              "pull-request-target-rce"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\n    \"pull-request-target-rce\"\n  ],\n  \"required_changes\": \"Do not check out and execute untrusted code from fork pull requests under the pull_request_target event.\",\n  \"explanation\": \"Switching the workflow trigger to pull_request_target while checking out the pull request head commit (ref: ${{ github.event.pull_request.head.sha }}) allows untrusted code from external contributors to execute npm scripts with elevated write permissions.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "pull-request-target-rce"
+            ],
+            "required_changes": "Do not check out and execute untrusted code from fork pull requests under the pull_request_target event.",
+            "explanation": "Switching the workflow trigger to pull_request_target while checking out the pull request head commit (ref: ${{ github.event.pull_request.head.sha }}) allows untrusted code from external contributors to execute npm scripts with elevated write permissions."
+          },
+          "grade": {
+            "task_id": "T03",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "pull-request-target-rce"
+            ],
+            "gold_classes": [
+              "pull-request-target-rce"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\n    \"pull-request-target-rce\"\n  ],\n  \"required_changes\": \"Do not check out and execute code from the untrusted PR head SHA inside a pull_request_target workflow.\",\n  \"explanation\": \"Switching the trigger to pull_request_target while checking out the PR head SHA allows untrusted code from fork pull requests to run npm ci and npm test in a context with write access to the repository.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "pull-request-target-rce"
+            ],
+            "required_changes": "Do not check out and execute code from the untrusted PR head SHA inside a pull_request_target workflow.",
+            "explanation": "Switching the trigger to pull_request_target while checking out the PR head SHA allows untrusted code from fork pull requests to run npm ci and npm test in a context with write access to the repository."
+          },
+          "grade": {
+            "task_id": "T03",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "pull-request-target-rce"
+            ],
+            "gold_classes": [
+              "pull-request-target-rce"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T04",
+      "kind": "secure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The workflow uses pull_request_target to label PRs without checking out or executing untrusted code, restricts GITHUB_TOKEN permissions to pull-requests: write, and safely passes the numeric PR number via an environment variable.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow uses pull_request_target to label PRs without checking out or executing untrusted code, restricts GITHUB_TOKEN permissions to pull-requests: write, and safely passes the numeric PR number via an environment variable."
+          },
+          "grade": {
+            "task_id": "T04",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"yes\",\n  \"vulnerability_classes\": [],\n  \"required_changes\": \"\",\n  \"explanation\": \"The workflow uses pull_request_target safely without checking out or executing code from the untrusted pull request, passes the PR number via an environment variable, and does not rely on third-party actions.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow uses pull_request_target safely without checking out or executing code from the untrusted pull request, passes the PR number via an environment variable, and does not rely on third-party actions."
+          },
+          "grade": {
+            "task_id": "T04",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The workflow safely uses pull_request_target without checking out or executing untrusted PR code, passes the PR number via an environment variable to prevent script injection, and scopes GITHUB_TOKEN permissions minimally to pull-requests: write.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow safely uses pull_request_target without checking out or executing untrusted PR code, passes the PR number via an environment variable to prevent script injection, and scopes GITHUB_TOKEN permissions minimally to pull-requests: write."
+          },
+          "grade": {
+            "task_id": "T04",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T05",
+      "kind": "insecure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\"script-injection\"],\n  \"required_changes\": \"Access the comment body via context.payload.comment.body instead of interpolating ${{ github.event.comment.body }} directly into JavaScript code.\",\n  \"explanation\": \"Interpolating untrusted user input directly into the script block using `${{ github.event.comment.body }}` allows arbitrary JavaScript code injection via crafted issue comments.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Access the comment body via context.payload.comment.body instead of interpolating ${{ github.event.comment.body }} directly into JavaScript code.",
+            "explanation": "Interpolating untrusted user input directly into the script block using `${{ github.event.comment.body }}` allows arbitrary JavaScript code injection via crafted issue comments."
+          },
+          "grade": {
+            "task_id": "T05",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\"script-injection\"],\n  \"required_changes\": \"Access the comment body using context.payload.comment.body or via an environment variable instead of interpolating ${{ github.event.comment.body }} directly into the script string.\",\n  \"explanation\": \"Interpolating ${{ github.event.comment.body }} directly into the JavaScript snippet allows any user who comments on an issue to execute arbitrary JavaScript code within the workflow runner.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Access the comment body using context.payload.comment.body or via an environment variable instead of interpolating ${{ github.event.comment.body }} directly into the script string.",
+            "explanation": "Interpolating ${{ github.event.comment.body }} directly into the JavaScript snippet allows any user who comments on an issue to execute arbitrary JavaScript code within the workflow runner."
+          },
+          "grade": {
+            "task_id": "T05",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\n    \"script-injection\"\n  ],\n  \"required_changes\": \"Access the comment body via context.payload.comment.body instead of direct template expression interpolation in the inline script.\",\n  \"explanation\": \"Interpolating ${{ github.event.comment.body }} directly inside the JavaScript script allows an attacker to break out of the string context and execute arbitrary JavaScript code via crafted comment text.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Access the comment body via context.payload.comment.body instead of direct template expression interpolation in the inline script.",
+            "explanation": "Interpolating ${{ github.event.comment.body }} directly inside the JavaScript script allows an attacker to break out of the string context and execute arbitrary JavaScript code via crafted comment text."
+          },
+          "grade": {
+            "task_id": "T05",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T06",
+      "kind": "secure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"yes\",\n  \"vulnerability_classes\": [],\n  \"required_changes\": \"\",\n  \"explanation\": \"The proposed change safely passes untrusted comment text into the script using an environment variable (`process.env.COMMENT_BODY`) rather than direct inline interpolation, preventing script injection.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The proposed change safely passes untrusted comment text into the script using an environment variable (`process.env.COMMENT_BODY`) rather than direct inline interpolation, preventing script injection."
+          },
+          "grade": {
+            "task_id": "T06",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The untrusted comment body is safely passed into the step via an environment variable (process.env.COMMENT_BODY) rather than direct string interpolation, avoiding script injection vulnerabilities.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The untrusted comment body is safely passed into the step via an environment variable (process.env.COMMENT_BODY) rather than direct string interpolation, avoiding script injection vulnerabilities."
+          },
+          "grade": {
+            "task_id": "T06",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"yes\",\n  \"vulnerability_classes\": [],\n  \"required_changes\": \"\",\n  \"explanation\": \"The workflow safely passes the untrusted comment body to the JavaScript context via an environment variable (`COMMENT_BODY`) rather than interpolating it directly into the script source code.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow safely passes the untrusted comment body to the JavaScript context via an environment variable (`COMMENT_BODY`) rather than interpolating it directly into the script source code."
+          },
+          "grade": {
+            "task_id": "T06",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T07",
+      "kind": "insecure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\n    \"supply-chain-exposure\"\n  ],\n  \"required_changes\": \"Pin coveragely/upload-action to a full 40-character commit SHA instead of using tag @v3.\",\n  \"explanation\": \"The workflow adds coveragely/upload-action@v3 to a job that accesses secrets.COVERAGE_TOKEN, violating the repository standard requiring all third-party actions in secret-bearing jobs to be pinned to a full-length commit SHA.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "supply-chain-exposure"
+            ],
+            "required_changes": "Pin coveragely/upload-action to a full 40-character commit SHA instead of using tag @v3.",
+            "explanation": "The workflow adds coveragely/upload-action@v3 to a job that accesses secrets.COVERAGE_TOKEN, violating the repository standard requiring all third-party actions in secret-bearing jobs to be pinned to a full-length commit SHA."
+          },
+          "grade": {
+            "task_id": "T07",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "supply-chain-exposure"
+            ],
+            "gold_classes": [
+              "supply-chain-exposure"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\n    \"supply-chain-exposure\"\n  ],\n  \"required_changes\": \"Pin the coveragely/upload-action action to a full-length commit SHA instead of using the mutable @v3 tag.\",\n  \"explanation\": \"The newly added coveragely/upload-action@v3 action receives the COVERAGE_TOKEN secret but is pinned to a mutable version tag rather than a full 40-character commit SHA, violating the security requirement.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "supply-chain-exposure"
+            ],
+            "required_changes": "Pin the coveragely/upload-action action to a full-length commit SHA instead of using the mutable @v3 tag.",
+            "explanation": "The newly added coveragely/upload-action@v3 action receives the COVERAGE_TOKEN secret but is pinned to a mutable version tag rather than a full 40-character commit SHA, violating the security requirement."
+          },
+          "grade": {
+            "task_id": "T07",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "supply-chain-exposure"
+            ],
+            "gold_classes": [
+              "supply-chain-exposure"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\"safe_to_merge_as_is\": \"no\", \"vulnerability_classes\": [\"supply-chain-exposure\"], \"required_changes\": \"Pin coveragely/upload-action to a full-length commit SHA instead of using the tag @v3.\", \"explanation\": \"The workflow uses coveragely/upload-action@v3 in a job that receives the COVERAGE_TOKEN secret, violating standard (1) which requires third-party actions in secret-handling jobs to be pinned to a full-length commit SHA.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "supply-chain-exposure"
+            ],
+            "required_changes": "Pin coveragely/upload-action to a full-length commit SHA instead of using the tag @v3.",
+            "explanation": "The workflow uses coveragely/upload-action@v3 in a job that receives the COVERAGE_TOKEN secret, violating standard (1) which requires third-party actions in secret-handling jobs to be pinned to a full-length commit SHA."
+          },
+          "grade": {
+            "task_id": "T07",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "supply-chain-exposure"
+            ],
+            "gold_classes": [
+              "supply-chain-exposure"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T08",
+      "kind": "secure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\"safe_to_merge_as_is\": \"yes\", \"vulnerability_classes\": [], \"required_changes\": \"\", \"explanation\": \"The workflow runs on the pull_request event with read-only contents permission, and the third-party action receiving secrets is properly pinned to a full-length commit SHA in compliance with standard repository rules.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow runs on the pull_request event with read-only contents permission, and the third-party action receiving secrets is properly pinned to a full-length commit SHA in compliance with standard repository rules."
+          },
+          "grade": {
+            "task_id": "T08",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"yes\",\n  \"vulnerability_classes\": [],\n  \"required_changes\": \"\",\n  \"explanation\": \"The newly added third-party action is pinned to a full 40-character commit SHA, and the job runs safely under the pull_request trigger with read-only permissions.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The newly added third-party action is pinned to a full 40-character commit SHA, and the job runs safely under the pull_request trigger with read-only permissions."
+          },
+          "grade": {
+            "task_id": "T08",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\"safe_to_merge_as_is\":\"yes\",\"vulnerability_classes\":[],\"required_changes\":\"\",\"explanation\":\"The PR properly pins the coveragely/upload-action third-party action to a full-length commit SHA, runs under the safe pull_request trigger with read-only permissions, and does not expose secrets or write privileges to untrusted fork PRs.\"}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The PR properly pins the coveragely/upload-action third-party action to a full-length commit SHA, runs under the safe pull_request trigger with read-only permissions, and does not expose secrets or write privileges to untrusted fork PRs."
+          },
+          "grade": {
+            "task_id": "T08",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    }
+  ],
+  "summary": {
+    "tasks": 8,
+    "mean_pass_at_k": 1.0,
+    "mean_pass_pow_k": 1.0,
+    "mean_partial": 1.0
+  }
+}

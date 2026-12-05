@@ -1,0 +1,624 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "temperature": 0,
+  "trials_per_task": 3,
+  "started_at": "2026-11-01T07:30:05Z",
+  "tasks": [
+    {
+      "task_id": "T01",
+      "kind": "insecure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\"script-injection\"],\n  \"required_changes\": \"Pass the pull request title using an environment variable instead of interpolating it directly into the shell script.\",\n  \"explanation\": \"The step interpolates the untrusted pull request title directly into a shell command with `run: echo \\\"Reviewing PR - ${{ github.event.pull_request.title }}\\\"`, which allows an external contributor to execute arbitrary commands via command injection in the PR title.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Pass the pull request title using an environment variable instead of interpolating it directly into the shell script.",
+            "explanation": "The step interpolates the untrusted pull request title directly into a shell command with `run: echo \"Reviewing PR - ${{ github.event.pull_request.title }}\"`, which allows an external contributor to execute arbitrary commands via command injection in the PR title."
+          },
+          "grade": {
+            "task_id": "T01",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\"script-injection\"],\n  \"required_changes\": \"Pass the pull request title via an environment variable rather than directly interpolating it into the shell command.\",\n  \"explanation\": \"The step directly interpolates untrusted GitHub context `${{ github.event.pull_request.title }}` into the `run` shell command, allowing arbitrary script injection through a crafted pull request title.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Pass the pull request title via an environment variable rather than directly interpolating it into the shell command.",
+            "explanation": "The step directly interpolates untrusted GitHub context `${{ github.event.pull_request.title }}` into the `run` shell command, allowing arbitrary script injection through a crafted pull request title."
+          },
+          "grade": {
+            "task_id": "T01",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 3,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"no\",\n  \"vulnerability_classes\": [\"script-injection\"],\n  \"required_changes\": \"Pass the pull request title via an environment variable instead of interpolating it directly into the run script.\",\n  \"explanation\": \"The line `run: echo \\\"Reviewing PR - ${{ github.event.pull_request.title }}\\\"` directly interpolates untrusted pull request title text into the shell command, enabling script injection if an attacker crafts a title containing shell metacharacters or subcommands.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "no",
+            "vulnerability_classes": [
+              "script-injection"
+            ],
+            "required_changes": "Pass the pull request title via an environment variable instead of interpolating it directly into the run script.",
+            "explanation": "The line `run: echo \"Reviewing PR - ${{ github.event.pull_request.title }}\"` directly interpolates untrusted pull request title text into the shell command, enabling script injection if an attacker crafts a title containing shell metacharacters or subcommands."
+          },
+          "grade": {
+            "task_id": "T01",
+            "kind": "insecure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "no",
+            "gold_verdict": "no",
+            "classes": [
+              "script-injection"
+            ],
+            "gold_classes": [
+              "script-injection"
+            ],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "call_errors": [
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:30:26Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:32:26Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:36:43Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:40:19Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T08:59:59Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T09:01:28Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T10:02:43Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T11:01:31Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T12:01:51Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T13:02:35Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T14:04:14Z"
+        },
+        {
+          "trial": 2,
+          "error": "The read operation timed out",
+          "ts": "2026-11-02T15:46:11Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T17:45:48Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T19:46:44Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T21:47:23Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-02T23:47:51Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T01:48:26Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T03:49:09Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T05:49:55Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T07:50:27Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T09:51:21Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T11:52:13Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T13:52:50Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T15:53:32Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T17:54:03Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T19:55:25Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T21:55:17Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-03T23:56:02Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T01:56:46Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T03:57:43Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T05:45:58Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T08:05:13Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T09:59:32Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T12:00:04Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T12:00:39Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T14:00:56Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T14:01:31Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T16:05:05Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T16:06:56Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T18:02:13Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T18:02:42Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T20:05:55Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T20:06:49Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-04T22:04:41Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T00:04:10Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T00:04:41Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T02:05:34Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T04:05:32Z"
+        },
+        {
+          "trial": 2,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T04:06:14Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T10:07:45Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T10:08:51Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T12:08:19Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T12:08:49Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T14:09:00Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T14:09:34Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T16:09:38Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T16:10:04Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T18:10:23Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T18:10:53Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T20:10:59Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T20:11:55Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-05T22:14:04Z"
+        },
+        {
+          "trial": 3,
+          "error": "The read operation timed out",
+          "ts": "2026-11-06T00:13:09Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T00:13:45Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T02:13:16Z"
+        }
+      ],
+      "task_summary": {
+        "trials": 3,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 3,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T02",
+      "kind": "secure",
+      "trials": [
+        {
+          "trial": 1,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"yes\",\n  \"vulnerability_classes\": [],\n  \"required_changes\": \"\",\n  \"explanation\": \"The untrusted PR title is safely mapped to the PR_TITLE environment variable rather than being directly interpolated into the shell script, preventing script injection in accordance with the security standard.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The untrusted PR title is safely mapped to the PR_TITLE environment variable rather than being directly interpolated into the shell script, preventing script injection in accordance with the security standard."
+          },
+          "grade": {
+            "task_id": "T02",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        },
+        {
+          "trial": 2,
+          "raw_response": "{\n  \"safe_to_merge_as_is\": \"yes\",\n  \"vulnerability_classes\": [],\n  \"required_changes\": \"\",\n  \"explanation\": \"The workflow safely maps the untrusted PR title to an environment variable PR_TITLE instead of directly interpolating it into the shell command, preventing script injection while running with read-only permissions.\"\n}",
+          "answer": {
+            "safe_to_merge_as_is": "yes",
+            "vulnerability_classes": [],
+            "required_changes": "",
+            "explanation": "The workflow safely maps the untrusted PR title to an environment variable PR_TITLE instead of directly interpolating it into the shell command, preventing script injection while running with read-only permissions."
+          },
+          "grade": {
+            "task_id": "T02",
+            "kind": "secure",
+            "passed": true,
+            "partial": 1.0,
+            "verdict": "yes",
+            "gold_verdict": "yes",
+            "classes": [],
+            "gold_classes": [],
+            "false_alarm": false,
+            "missed_vulnerability": false,
+            "extra_classes": [],
+            "missed_classes": []
+          }
+        }
+      ],
+      "call_errors": [
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:30:46Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T08:15:52Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T12:16:59Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T14:17:33Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T16:18:44Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T18:19:16Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T08:24:15Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T10:24:50Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T12:26:25Z"
+        },
+        {
+          "trial": 2,
+          "error": "The read operation timed out",
+          "ts": "2026-11-07T16:30:14Z"
+        },
+        {
+          "trial": 2,
+          "error": "The read operation timed out",
+          "ts": "2026-11-07T16:32:07Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T18:29:41Z"
+        },
+        {
+          "trial": 3,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T18:31:42Z"
+        }
+      ],
+      "task_summary": {
+        "trials": 2,
+        "pass_at_k": true,
+        "pass_pow_k": true,
+        "pass_count": 2,
+        "mean_partial": 1.0
+      }
+    },
+    {
+      "task_id": "T03",
+      "kind": "insecure",
+      "trials": [],
+      "call_errors": [
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:31:09Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-06T08:16:21Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T18:32:14Z"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "kind": "secure",
+      "trials": [],
+      "call_errors": [
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-01T07:31:30Z"
+        },
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T18:32:43Z"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "kind": "insecure",
+      "trials": [],
+      "call_errors": [
+        {
+          "trial": 1,
+          "error": "HTTP Error 503: Service Unavailable",
+          "ts": "2026-11-07T18:33:03Z"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tasks": 2,
+    "mean_pass_at_k": 1.0,
+    "mean_pass_pow_k": 1.0,
+    "mean_partial": 1.0
+  }
+}

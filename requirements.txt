@@ -1,0 +1,3 @@
+# gha-change-review-eval has NO third-party dependencies.
+# Python 3.9+ standard library only (json, urllib, argparse).
+# Verified with CPython 3.11 on Linux.
